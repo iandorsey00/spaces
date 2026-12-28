@@ -2,7 +2,9 @@
 
 Spaces is a native SwiftUI app for keeping track of physical environments. Start with a property, add rooms or storage areas directly, and add floors, zones, or nested storage wherever they help. A space needs only a name and a place in the hierarchy. You can describe its purpose, add notes, and record broad categories of contents.
 
-![Spaces on macOS with a property, bedroom, and zone in the sidebar and the selected zone open beside it](docs/screenshots/spaces-macos.png)
+![Spaces on macOS with a property, bedroom, and zone in the sidebar and the selected zone open beside it](https://raw.githubusercontent.com/iandorsey00/spaces/refs/heads/spaces/docs/screenshots/spaces-macos.png)
+
+[Open the macOS screenshot](https://github.com/iandorsey00/spaces/blob/spaces/docs/screenshots/spaces-macos.png)
 
 ## Run on an Apple device
 
