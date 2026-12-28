@@ -45,7 +45,6 @@ struct SpaceEditor: View {
     @State private var width: DimensionInput
     @State private var depth: DimensionInput
     @State private var height: DimensionInput
-    @State private var showingMeasurements: Bool
     @State private var errorMessage: String?
 
     init(request: EditorRequest, graph: SpaceGraph, locale: Locale, save: @escaping (SpaceDraft) throws -> Void) {
@@ -59,7 +58,6 @@ struct SpaceEditor: View {
         _width = State(initialValue: DimensionInput(draft.dimensions?.width, locale: locale))
         _depth = State(initialValue: DimensionInput(draft.dimensions?.depth, locale: locale))
         _height = State(initialValue: DimensionInput(draft.dimensions?.height, locale: locale))
-        _showingMeasurements = State(initialValue: draft.dimensions?.isEmpty == false)
     }
 
     var body: some View {
@@ -91,12 +89,10 @@ struct SpaceEditor: View {
                     TextField("Notes", text: optionalText($draft.notes), axis: .vertical)
                         .lineLimit(2...6)
                 }
-                Section {
-                    DisclosureGroup("Measurements", isExpanded: $showingMeasurements) {
-                        DimensionEditorRow(title: "Width", input: $width, locale: locale)
-                        DimensionEditorRow(title: "Depth", input: $depth, locale: locale)
-                        DimensionEditorRow(title: "Height", input: $height, locale: locale)
-                    }
+                Section("Measurements") {
+                    DimensionEditorRow(title: "Width", input: $width, locale: locale)
+                    DimensionEditorRow(title: "Depth", input: $depth, locale: locale)
+                    DimensionEditorRow(title: "Height", input: $height, locale: locale)
                 }
                 Section {
                     TextField("Categories", text: $categoryText, axis: .vertical)
@@ -198,17 +194,21 @@ private struct DimensionEditorRow: View {
     let title: LocalizedStringKey
     @Binding var input: DimensionInput
     let locale: Locale
+    @ScaledMetric(relativeTo: .body) private var fieldWidth = 140.0
 
     var body: some View {
-        LabeledContent {
-            TextField("Unknown", text: $input.text)
+        HStack {
+            Text(title)
+                .accessibilityHidden(true)
+            Spacer(minLength: 12)
+            TextField("", text: $input.text, prompt: Text("Unknown"))
                 #if os(iOS)
                 .keyboardType(.decimalPad)
                 #endif
+                .textFieldStyle(.roundedBorder)
                 .multilineTextAlignment(.trailing)
+                .frame(maxWidth: fieldWidth)
                 .accessibilityLabel(Text(title))
-        } label: {
-            Text(title)
         }
         if input.hasValue {
             Picker("Unit", selection: $input.unit) {

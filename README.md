@@ -8,7 +8,7 @@ Open `Spaces.xcodeproj` in Xcode 16 or later and run the **Spaces** scheme on My
 
 Use **Add Property** on the Overview, then open that property and use **Add Space**. To rename or move an existing space, open **Space Actions → Edit Space** and change its name or parent. Search from the sidebar by space name, location, contents, purpose, or notes. **Export Library** on the Overview writes a readable JSON file to a location you select.
 
-Open **Measurements** while adding or editing a space to record its width, depth, or height. Each dimension has its own unit and confidence. Leave a value blank if it’s unknown. New values start as **Estimated**. Mark a value **Verified** once you’ve checked it. Editing its value or changing its unit returns it to **Estimated**.
+In the **Measurements** section of the space editor, type a number in the box beside **Width**, **Depth**, or **Height** to reveal that dimension’s unit and confidence pickers. A blank box means the measurement is unknown. New values start as **Estimated**. Mark a value **Verified** once you’ve checked it. Editing its value or changing its unit returns it to **Estimated**.
 
 English and Simplified Chinese follow the system’s per-app language. Spaces trims surrounding whitespace and combines duplicate contents categories on save.
 
