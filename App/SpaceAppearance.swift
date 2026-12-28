@@ -29,6 +29,15 @@ extension SpaceKind {
     }
 }
 
+extension MeasurementConfidence {
+    var title: LocalizedStringKey {
+        switch self {
+        case .estimated: "Estimated"
+        case .verified: "Verified"
+        }
+    }
+}
+
 enum SpaceAppearance {
     static var background: Color {
         #if os(macOS)

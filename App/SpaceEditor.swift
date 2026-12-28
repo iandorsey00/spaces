@@ -37,18 +37,29 @@ struct EditorRequest: Identifiable {
 struct SpaceEditor: View {
     let request: EditorRequest
     let graph: SpaceGraph
+    let locale: Locale
     let save: (SpaceDraft) throws -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var draft: SpaceDraft
     @State private var categoryText: String
+    @State private var width: DimensionInput
+    @State private var depth: DimensionInput
+    @State private var height: DimensionInput
+    @State private var showingMeasurements: Bool
     @State private var errorMessage: String?
 
-    init(request: EditorRequest, graph: SpaceGraph, save: @escaping (SpaceDraft) throws -> Void) {
+    init(request: EditorRequest, graph: SpaceGraph, locale: Locale, save: @escaping (SpaceDraft) throws -> Void) {
         self.request = request
         self.graph = graph
+        self.locale = locale
         self.save = save
-        _draft = State(initialValue: request.draft)
-        _categoryText = State(initialValue: request.draft.contents.joined(separator: "\n"))
+        let draft = request.draft
+        _draft = State(initialValue: draft)
+        _categoryText = State(initialValue: draft.contents.joined(separator: "\n"))
+        _width = State(initialValue: DimensionInput(draft.dimensions?.width, locale: locale))
+        _depth = State(initialValue: DimensionInput(draft.dimensions?.depth, locale: locale))
+        _height = State(initialValue: DimensionInput(draft.dimensions?.height, locale: locale))
+        _showingMeasurements = State(initialValue: draft.dimensions?.isEmpty == false)
     }
 
     var body: some View {
@@ -81,6 +92,13 @@ struct SpaceEditor: View {
                         .lineLimit(2...6)
                 }
                 Section {
+                    DisclosureGroup("Measurements", isExpanded: $showingMeasurements) {
+                        DimensionEditorRow(title: "Width", input: $width, locale: locale)
+                        DimensionEditorRow(title: "Depth", input: $depth, locale: locale)
+                        DimensionEditorRow(title: "Height", input: $height, locale: locale)
+                    }
+                }
+                Section {
                     TextField("Categories", text: $categoryText, axis: .vertical)
                         .lineLimit(3...8)
                 } header: {
@@ -99,7 +117,7 @@ struct SpaceEditor: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save", action: commit)
                         .disabled(draft.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
-                                  (draft.kind != .property && draft.parentID == nil))
+                                  (draft.kind != .property && draft.parentID == nil) || dimensions == nil)
                 }
             }
             .onChange(of: draft.kind) { _, kind in
@@ -131,14 +149,85 @@ struct SpaceEditor: View {
         Binding(get: { value.wrappedValue ?? "" }, set: { value.wrappedValue = $0 })
     }
 
+    private var dimensions: SpaceDimensions? {
+        let widthValue = width.measurement(locale: locale)
+        let depthValue = depth.measurement(locale: locale)
+        let heightValue = height.measurement(locale: locale)
+        guard (!width.hasValue || widthValue != nil), (!depth.hasValue || depthValue != nil),
+              (!height.hasValue || heightValue != nil) else { return nil }
+        return SpaceDimensions(width: widthValue, depth: depthValue, height: heightValue)
+    }
+
     private func commit() {
+        guard let dimensions else { return }
         var candidate = draft
         candidate.contents = categoryText.split(whereSeparator: \.isNewline).map(String.init)
+        candidate.dimensions = dimensions.isEmpty ? nil : dimensions
         do {
             try save(candidate)
             dismiss()
         } catch {
             errorMessage = SpaceLibrary.message(for: error, fallback: "The space could not be saved. Your library is unchanged.")
+        }
+    }
+}
+
+private struct DimensionInput {
+    var text: String {
+        didSet { if text != oldValue { confidence = .estimated } }
+    }
+    var unit: SpaceLengthUnit {
+        didSet { if unit != oldValue { confidence = .estimated } }
+    }
+    var confidence: MeasurementConfidence
+
+    init(_ measurement: SpaceMeasurement?, locale: Locale) {
+        text = measurement?.formattedValue(locale: locale) ?? ""
+        unit = measurement?.unit ?? (locale.measurementSystem == .us ? .inches : .centimeters)
+        confidence = measurement?.confidence ?? .estimated
+    }
+
+    var hasValue: Bool { !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+
+    func measurement(locale: Locale) -> SpaceMeasurement? {
+        SpaceMeasurement(localizedValue: text, unit: unit, confidence: confidence, locale: locale)
+    }
+}
+
+private struct DimensionEditorRow: View {
+    let title: LocalizedStringKey
+    @Binding var input: DimensionInput
+    let locale: Locale
+
+    var body: some View {
+        LabeledContent {
+            TextField("Unknown", text: $input.text)
+                #if os(iOS)
+                .keyboardType(.decimalPad)
+                #endif
+                .multilineTextAlignment(.trailing)
+                .accessibilityLabel(Text(title))
+        } label: {
+            Text(title)
+        }
+        if input.hasValue {
+            Picker("Unit", selection: $input.unit) {
+                ForEach(SpaceLengthUnit.allCases, id: \.self) { unit in Text(verbatim: unit.symbol).tag(unit) }
+            }
+            .pickerStyle(.menu)
+            .accessibilityHint(Text(title))
+            Picker("Confidence", selection: $input.confidence) {
+                ForEach(MeasurementConfidence.allCases, id: \.self) { confidence in
+                    Text(confidence.title).tag(confidence)
+                }
+            }
+            .pickerStyle(.menu)
+            .accessibilityHint(Text(title))
+            if input.measurement(locale: locale) == nil {
+                Text("Enter a positive number without thousands separators.")
+                    .font(.caption)
+                    .foregroundStyle(.red)
+            }
         }
     }
 }

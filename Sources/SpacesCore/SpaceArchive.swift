@@ -7,7 +7,7 @@ public enum SpaceArchiveError: Error, Equatable, Sendable {
 
 public enum SpaceArchive {
     public static let format = "spaces.library"
-    public static let schemaVersion = 1
+    public static let schemaVersion = 2
 
     public static func encode(_ graph: SpaceGraph, exportedAt: Date? = nil) throws -> Data {
         let spaces = graph.spaces.sorted { $0.id.uuidString < $1.id.uuidString }
@@ -29,7 +29,7 @@ public enum SpaceArchive {
         decoder.dateDecodingStrategy = .iso8601
         let header = try decoder.decode(Header.self, from: data)
         guard header.format == format else { throw SpaceArchiveError.invalidFormat }
-        guard header.schemaVersion == schemaVersion else {
+        guard (1...schemaVersion).contains(header.schemaVersion) else {
             throw SpaceArchiveError.unsupportedVersion(header.schemaVersion)
         }
         let document = try decoder.decode(Document.self, from: data)

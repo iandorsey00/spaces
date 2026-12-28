@@ -8,6 +8,8 @@ Open `Spaces.xcodeproj` in Xcode 16 or later and run the **Spaces** scheme on My
 
 Use **Add Property** on the Overview, then open that property and use **Add Space**. To rename or move an existing space, open **Space Actions → Edit Space** and change its name or parent. Search from the sidebar by space name, location, contents, purpose, or notes. **Export Library** on the Overview writes a readable JSON file to a location you select.
 
+Open **Measurements** while adding or editing a space to record its width, depth, or height. Each dimension has its own unit and confidence. Leave a value blank if it’s unknown. New values start as **Estimated**. Mark a value **Verified** once you’ve checked it. Editing its value or changing its unit returns it to **Estimated**.
+
 English and Simplified Chinese follow the system’s per-app language. Spaces trims surrounding whitespace and combines duplicate contents categories on save.
 
 ## Build and test
@@ -20,6 +22,8 @@ xcodebuild -project Spaces.xcodeproj -scheme Spaces -destination 'generic/platfo
 ```
 
 For a native smoke test, run the app with fictional data. Add a property, a room, nested storage, and a contents category. Move the storage, search for the category, and verify the new path. Quit and reopen to check persistence. Export the library, cancel a delete, then confirm the delete and verify its subtree is gone. Repeat on iPhone and iPad and check the Simplified Chinese interface, VoiceOver navigation, and large text.
+
+For measurements, give a synthetic shelf a verified width of 48 inches and an estimated depth of 60 centimeters. Leave height blank. Reopen the app, confirm the two measurements and the unknown height, then change the width to 47.125 inches and clear the depth. Check that width returns to Estimated and the export contains only the width with its numeric value, unit, and confidence.
 
 The Linux workspace ran the shared-core tests and checked the source, project configuration, and resources. Building and running the Apple app and verifying the native smoke test require Xcode.
 

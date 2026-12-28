@@ -52,6 +52,7 @@ struct SpaceDetailPage: View {
     let graph: SpaceGraph
     let open: (UUID) -> Void
     let add: () -> Void
+    @Environment(\.locale) private var locale
 
     var body: some View {
         LibraryPage {
@@ -86,6 +87,14 @@ struct SpaceDetailPage: View {
                 }
             }
 
+            if let dimensions = space.dimensions, !dimensions.isEmpty {
+                SpacePanel {
+                    Label("Measurements", systemImage: "ruler").font(.headline).accessibilityAddTraits(.isHeader)
+                    measurementRow("Width", dimensions.width)
+                    measurementRow("Depth", dimensions.depth)
+                    measurementRow("Height", dimensions.height)
+                }
+            }
             if !space.contents.isEmpty {
                 SpacePanel {
                     Label("Contents", systemImage: "tray.full").font(.headline).accessibilityAddTraits(.isHeader)
@@ -101,5 +110,23 @@ struct SpaceDetailPage: View {
                 }
             }
         }
+    }
+
+    private func measurementRow(_ title: LocalizedStringKey, _ measurement: SpaceMeasurement?) -> some View {
+        LabeledContent {
+            if let measurement {
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text(verbatim: "\(measurement.formattedValue(locale: locale)) \(measurement.unit.symbol)")
+                        .foregroundStyle(.primary)
+                        .textSelection(.enabled)
+                    Text(measurement.confidence.title).font(.caption).foregroundStyle(.secondary)
+                }
+            } else {
+                Text("Unknown").foregroundStyle(.secondary)
+            }
+        } label: {
+            Text(title)
+        }
+        .accessibilityElement(children: .combine)
     }
 }

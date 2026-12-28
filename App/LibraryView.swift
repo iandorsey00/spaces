@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 @MainActor
 struct LibraryView: View {
     @ObservedObject var library: SpaceLibrary
+    @Environment(\.locale) private var locale
     @State private var selection: Destination? = .overview
     @State private var compactColumn: NavigationSplitViewColumn = .detail
     @State private var query = ""
@@ -31,7 +32,7 @@ struct LibraryView: View {
         }
         .sheet(item: $editor) { request in
             if let graph = library.graph {
-                SpaceEditor(request: request, graph: graph) { draft in
+                SpaceEditor(request: request, graph: graph, locale: locale) { draft in
                     let saved = try library.save(draft, editing: request.spaceID)
                     query = ""
                     select(saved.id)

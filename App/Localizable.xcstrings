@@ -91,6 +91,16 @@
         }
       }
     },
+    "Confidence": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可信度"
+          }
+        }
+      }
+    },
     "Contents": {
       "localizations": {
         "zh-Hans": {
@@ -117,6 +127,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "删除此空间？"
+          }
+        }
+      }
+    },
+    "Depth": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "深度"
           }
         }
       }
@@ -151,12 +171,32 @@
         }
       }
     },
+    "Enter a positive number without thousands separators.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入不含千位分隔符的正数。"
+          }
+        }
+      }
+    },
     "Enter one category per line, such as spare bedding or travel accessories.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "每行填写一个类别，例如备用床品或旅行用品。"
+          }
+        }
+      }
+    },
+    "Estimated": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "估算"
           }
         }
       }
@@ -177,6 +217,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "楼层"
+          }
+        }
+      }
+    },
+    "Height": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高度"
           }
         }
       }
@@ -207,6 +257,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法打开空间资料"
+          }
+        }
+      }
+    },
+    "Measurements": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尺寸"
           }
         }
       }
@@ -537,6 +597,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "类型"
+          }
+        }
+      }
+    },
+    "Unit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "单位"
+          }
+        }
+      }
+    },
+    "Unknown": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        }
+      }
+    },
+    "Verified": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已核实"
+          }
+        }
+      }
+    },
+    "Width": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宽度"
           }
         }
       }

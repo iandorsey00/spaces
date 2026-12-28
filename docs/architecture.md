@@ -12,7 +12,9 @@ The first release uses Apple Foundation’s `Codable`, `JSONEncoder`, and atomic
 
 The app has no server, account setup, telemetry, or outbound integrations. **Export Library** uses the system file picker. The selected destination can be a shared or cloud location, so store household exports where you intend them to be accessible. OS-managed device backups follow the device’s backup settings.
 
-The JSON format identifier is `spaces.library` and the integer `schemaVersion` is `1`. The `spaces` array contains IDs, parent IDs, kinds, names, optional purpose and notes, contents categories, and UTC creation and update timestamps. Exports add `exportedAt` and `locationPaths`, a dictionary of display path segments by UUID. Use the UUIDs to join records and the paths for display. Both the local archive and the export can be decoded by the core. An in-app restore workflow is planned.
+The JSON format identifier is `spaces.library`, currently at `schemaVersion` 2. The `spaces` array contains IDs, parent IDs, kinds, names, optional purpose and notes, contents categories, and UTC creation and update timestamps. An optional `dimensions` object contains any known `width`, `depth`, and `height`. Each recorded dimension contains a positive decimal `value`, a `unit` (`millimeters`, `centimeters`, `meters`, `inches`, or `feet`), and a `confidence` (`estimated` or `verified`). An omitted dimension means its value is unknown.
+
+Spaces reads version 1 libraries with all dimensions unknown and writes version 2 on the next successful edit. Exports use version 2 and add `exportedAt` and `locationPaths`, a dictionary of display path segments by UUID. Use the UUIDs to join records and the paths for display. Both the local archive and the export can be decoded by the core. An in-app restore workflow is planned.
 
 ## Apple persistence and capture review
 
@@ -28,7 +30,7 @@ The review used the iOS 17.5 SDK’s SwiftData and RoomPlan declarations and Cor
 ## Milestones
 
 1. **Foundation delivered.** A local Apple app project, hierarchy management, searchable notes and contents categories, two interface languages, and versioned JSON export. The next verification step is a build and smoke test on macOS and iOS/iPadOS.
-2. **Spatial documentation.** Add typed measurements and occupancy with units and confidence. Add timestamped photo observations, mobile capture and import, and before-and-after comparison. Keep confirmed observations and proposed descriptions distinguishable.
+2. **Spatial documentation.** Optional width, depth, and height with units and per-dimension confidence are implemented. Future work includes occupancy, timestamped photo observations, mobile capture and import, and before-and-after comparison.
 3. **Floor plans.** Import images, calibrate against a known distance, place markers linked to space UUIDs, and edit simple vector geometry. RoomPlan exposes `RoomCaptureSession.isSupported` and `CapturedRoom` geometry for walls, doors, windows, openings, and objects. Prototype capture on a supported iPhone or iPad and keep a manual workflow available. [RoomPlan SDK interface](https://github.com/xybp888/iOS-SDKs/blob/master/iPhoneOS17.5.sdk/System/Library/Frameworks/RoomPlan.framework/Modules/RoomPlan.swiftmodule/arm64-apple-ios.swiftinterface)
 4. **AI context.** Expand the export as the domain grows. Evaluate explicit read-only access, available-storage search, and reviewable organizational proposals.
 5. **Sync and recovery.** Evaluate an opt-in iCloud design and two-account household sharing, then verify offline edits, conflict resolution, and backup restore. Choose the sharing and storage design before adding iCloud entitlements.

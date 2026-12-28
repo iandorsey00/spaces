@@ -81,7 +81,7 @@ final class SpacesCoreTests: XCTestCase {
         XCTAssertEqual(try SpaceArchive.decode(export), graph)
         let object = try XCTUnwrap(JSONSerialization.jsonObject(with: export) as? [String: Any])
         XCTAssertEqual(object["format"] as? String, "spaces.library")
-        XCTAssertEqual(object["schemaVersion"] as? Int, 1)
+        XCTAssertEqual(object["schemaVersion"] as? Int, 2)
         let paths = try XCTUnwrap(object["locationPaths"] as? [String: [String]])
         XCTAssertEqual(paths[house.id.uuidString], ["青松小屋"])
     }
@@ -97,10 +97,10 @@ final class SpacesCoreTests: XCTestCase {
         XCTAssertThrowsError(try repository.load())
         XCTAssertEqual(try Data(contentsOf: url), damaged)
 
-        let future = Data(#"{"format":"spaces.library","schemaVersion":2,"data":{"changed":true}}"#.utf8)
+        let future = Data(#"{"format":"spaces.library","schemaVersion":3,"data":{"changed":true}}"#.utf8)
         try future.write(to: url)
         XCTAssertThrowsError(try repository.load()) {
-            XCTAssertEqual($0 as? SpaceArchiveError, .unsupportedVersion(2))
+            XCTAssertEqual($0 as? SpaceArchiveError, .unsupportedVersion(3))
         }
         XCTAssertEqual(try Data(contentsOf: url), future)
     }
