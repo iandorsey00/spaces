@@ -4,7 +4,7 @@
 
 `SpacesCore` models properties, floors, rooms, zones, and storage as a single parent-linked graph. Properties are roots. A property can directly contain a room, zone, or storage area, so a floor is optional. A zone can contain a zone, and storage can contain storage. UUIDs identify records, and location paths come from the current hierarchy. Renaming or moving a space updates its path and its descendants’ paths while keeping their identities. The graph rejects missing parents, invalid nesting, duplicate IDs in loaded data, and cycles. A confirmed deletion removes the selected subtree in one write.
 
-MiniAssets at `a6d217ea67531d596822ce6982a01184f965b0fb` informed the parent-linked graph and derived paths through its `LocationNode` model and `buildLocationPath` helper. Spaces has its own code, persistence, and interface. [MiniAssets reference commit](https://github.com/iandorsey00/miniassets/tree/a6d217ea67531d596822ce6982a01184f965b0fb)
+MiniAssets at `a6d217ea67531d596822ce6982a01184f965b0fb` informed the parent-linked graph and derived paths through its `LocationNode` model and `buildLocationPath` helper. Spaces has its own code, persistence, and interface. [MiniAssets reference commit](https://github.com/iandorsey00/spaces/tree/a6d217ea67531d596822ce6982a01184f965b0fb)
 
 ## Local data and export
 

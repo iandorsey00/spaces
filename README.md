@@ -2,6 +2,8 @@
 
 Spaces is a native SwiftUI app for keeping track of physical environments. Start with a property, add rooms or storage areas directly, and add floors, zones, or nested storage wherever they help. A space needs only a name and a place in the hierarchy. You can describe its purpose, add notes, and record broad categories of contents.
 
+![Spaces on macOS with a property, bedroom, and zone in the sidebar and the selected zone open beside it](docs/screenshots/spaces-macos.png)
+
 ## Run on an Apple device
 
 Open `Spaces.xcodeproj` in Xcode 16 or later and run the **Spaces** scheme on My Mac, an iPhone simulator, or an iPad simulator. The app targets macOS 14 and iOS/iPadOS 17 or later. For an attached device, select an Apple development team in **Signing & Capabilities**. Change the default bundle identifier if your team needs its own.
@@ -28,3 +30,5 @@ For measurements, give a synthetic shelf a verified width of 48 inches and an es
 The Linux workspace ran the shared-core tests and checked the source, project configuration, and resources. Building and running the Apple app and verifying the native smoke test require Xcode.
 
 [Architecture and roadmap](docs/architecture.md)
+
+The previous MiniAssets project is available in the [MiniAssets archive](https://github.com/iandorsey00/spaces/tree/archive/miniassets).
